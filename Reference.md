@@ -32,3 +32,7 @@ Ecore2Thrift also recognizes a number of Thrift-specific annotations, all with t
 * `javans`: specifies the Java namespace the generated Thrift will use. This is only valid when applied to the EPackage and its value must be a valid Java package name.
 * `n`: overrides the parameter, field, or exception numbering. This is only valid when applied to an EParameter, EAttribute, EReference, or EException.
 
+There is also the annotation with the source `thrift.map` and the keys `key` and `value`. This annotation must be applied to an EClass with no EOperations, and the values of the keys `key` and `value` must be names of EAttributes or EReferences the EClass contains.
+
+
+
