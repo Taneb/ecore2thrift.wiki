@@ -36,5 +36,5 @@ Ecore2Thrift recognizes a number of Thrift-specific annotations, all with the na
 There is also the annotation with the source `thrift.map` and the keys `key` and `value`. This annotation must be applied to an EClass with no EOperations, and the values of the keys `key` and `value` must be names of EAttributes or EReferences the EClass contains. This specifies that it should be compiled into a `map` (with the specified key and value) when it would otherwise be compiled into a `list`.
 
 Ecore2Thrift recognizes the following annotations with the `doc` source:
-
+* `d`: this must be a string, and represents documentation of part of the specification. This documentation is copied verbatim into the Thrift as a comment.
 * `optional`: this must be applied to an EParamater or EAttribute, and its value must be a boolean value (either "true" or "false"). If set to "true", the parameter or field in the output is marked as "optional", if set as "false" it is marked as "required". The default is "required" for types not marked as unions, and "optional" for unions.
