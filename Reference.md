@@ -27,9 +27,14 @@ EString | string
 
 One caveat is that doubles are used instead of floats because Thrift has no single-width float support.
 
-Ecore2Thrift also recognizes a number of Thrift-specific annotations, all with the namespace `thrift`:
+Ecore2Thrift recognizes a number of Thrift-specific annotations, all with the namespace `thrift`:
 
 * `javans`: specifies the Java namespace the generated Thrift will use. This is only valid when applied to the EPackage and its value must be a valid Java package name.
 * `n`: overrides the parameter, field, or exception numbering. This is only valid when applied to an EParameter, EAttribute, EReference, or EException.
+* `union`: causes the structure to compile into a `union`. This is only valid when applied to an EClass that is being compiled to a structure.
 
 There is also the annotation with the source `thrift.map` and the keys `key` and `value`. This annotation must be applied to an EClass with no EOperations, and the values of the keys `key` and `value` must be names of EAttributes or EReferences the EClass contains. This specifies that it should be compiled into a `map` (with the specified key and value) when it would otherwise be compiled into a `list`.
+
+Ecore2Thrift recognizes the following annotations with the `doc` source:
+
+* `optional`: this must be applied to an EParamater or EAttribute, and its value must be a boolean value (either "true" or "false"). If set to "true", the parameter or field in the output is marked as "optional", if set as "false" it is marked as "required". The default is "required" for types not marked as unions, and "optional" for unions.
