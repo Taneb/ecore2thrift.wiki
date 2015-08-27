@@ -91,3 +91,23 @@ type`int` and *parameter2* of type `AnotherStruct`, and may throw the
 *stringParamter* of type `string`.
 * *getStructs*, which has no parameters and has the return type
 `list<StructName>`
+
+### Types ###
+
+It is possible to generate most of Thrift's types from Emfatic using ECore2Thrift. There are several basic types which convert trivially:
+
+Thrift basic type | Emfatic type
+---|---
+bool|boolean
+byte|byte
+i16|short
+i32|int
+i64|double
+double|double
+string|String
+
+For other Emfatic types, a sensible conversion is made. Note that floats are transformed into doubles, as Thrift does not support single-width floats.
+
+Structs can be defined and used as documented in the *Structures* section of this document.
+
+Lists can be created using Emfatic's multiplicity expression `[*]`. Ecore2Thrift supports lists of both basic types and structs.
